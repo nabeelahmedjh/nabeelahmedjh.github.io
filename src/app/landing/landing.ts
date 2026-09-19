@@ -1,6 +1,6 @@
 import { Component, HostListener, Input, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faLinkedin, faGithub, faAngular, faNodeJs, faJs, faPython, faDocker, faGitAlt, faNpm } from '@fortawesome/free-brands-svg-icons';
@@ -47,12 +47,20 @@ export class Landing {
 
   private readonly cfg = inject(ConfigService);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   readonly showProjects = this.cfg.getFeature('projects');
   readonly showVolunteering = this.cfg.getFeature('volunteering');
   readonly showRecommendations = this.cfg.getFeature('recommendations');
   isHomeSection = true;
   isVolunteeringSection = false;
+  currentSection = '#home-section';
   readonly year = new Date().getFullYear();
+  readonly footerLinks = [
+    { label: 'Overview', section: '#home-section', enabled: true },
+    { label: 'Leadership', section: '#volunteering-section', enabled: this.showVolunteering },
+    { label: 'Professional Experience', section: '#experience-section', enabled: this.showProjects },
+    { label: 'Projects', section: '#projects-section', enabled: this.showProjects },
+  ].filter((link) => link.enabled);
   
   // Font Awesome icons
   readonly faLinkedin = faLinkedin;
@@ -93,15 +101,24 @@ export class Landing {
   }
 
   goToSection(event: Event, section: string) {
+    if (event instanceof MouseEvent && (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
+      return;
+    }
     event.preventDefault();
+    if (this.detailSlug) {
+      void this.router.navigate(['/'], { fragment: section.slice(1) });
+      return;
+    }
     if (window.location.hash !== section) {
       window.location.hash = section;
     }
+    this.syncHomeFromHash(section);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   private syncHomeFromHash(hash = window.location.hash) {
     this.isHomeSection = hash === '' || hash === '#' || hash === '#home-section';
     this.isVolunteeringSection = hash === '#volunteering-section';
+    this.currentSection = this.isHomeSection ? '#home-section' : hash;
   }
 }

@@ -97,6 +97,15 @@
 
 <footer class="site-footer">
     <div class="footer-inner">
+        <nav class="footer-nav" aria-label="Footer navigation">
+            <ul>
+                @for (link of footerLinks; track link.section) {
+                    <li>
+                        <a [href]="'./' + link.section" (click)="goToSection($event, link.section)" [attr.aria-current]="(detailSlug ? '#volunteering-section' : currentSection) === link.section ? 'page' : null">{{ link.label }}</a>
+                    </li>
+                }
+            </ul>
+        </nav>
         <p class="copyright">&copy; {{ year }} Nabeel Ahmed Jhatial. All rights reserved.</p>
         <p class="made-with">Made with <span class="heart" aria-hidden="true">&#10084;</span> by <a href="https://www.linkedin.com/in/nabeelahmedjh/" target="_blank" rel="noopener noreferrer">Nabeel</a></p>
     </div>

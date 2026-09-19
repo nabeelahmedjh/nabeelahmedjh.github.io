@@ -36,7 +36,7 @@ export class Navbar {
   readonly faBars = faBars;
   readonly faTimes = faTimes;
 
-  private static readonly RESUME_URL = 'https://drive.google.com/file/d/19IPGusOWsHy6EvvQO48UpqrAzpmtEf4w/view?usp=sharing';
+  private static readonly RESUME_URL = 'https://drive.google.com/file/d/1eERkpuK4BM3aJzSjybsPXqOaF_KAj8By/view?usp=sharing';
   private static readonly TRANSCRIPT_URL = 'https://drive.google.com/file/d/12VRUY_3WdlqQVOyXrQXtd6o8eDSpLXZE/view?usp=sharing';
 
   // Items shown in the "Hire me" dialog, in display order.

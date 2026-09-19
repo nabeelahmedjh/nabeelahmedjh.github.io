@@ -373,6 +373,46 @@
     border-top: 1px solid rgba(134, 239, 172, 0.18);
 }
 
+.footer-nav {
+    margin-bottom: 0.7rem;
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.25rem 0.75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        color: #cbd5e1;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+        text-underline-offset: 0.25em;
+
+        &:hover,
+        &[aria-current],
+        &:focus-visible {
+            color: var(--hero-accent-soft);
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--hero-accent-soft);
+            outline-offset: 2px;
+        }
+    }
+}
+
 .footer-inner {
     width: min(1400px, 96%);
     margin: 0 auto;
