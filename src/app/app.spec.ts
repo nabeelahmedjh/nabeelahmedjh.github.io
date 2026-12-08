@@ -71,6 +71,18 @@ describe('App', () => {
     expect(page.querySelector(`app-navbar a[href="${detailUrl}"]`)).toBeNull();
   });
 
+  it('opens the detail page from the static directory URL', async () => {
+    const harness = await RouterTestingHarness.create(`${detailUrl}/`);
+    expect(TestBed.inject(Router).url).toBe(`${detailUrl}/`);
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe(competition.title);
+  });
+
+  it('normalizes the explicit static filename and preserves its query and fragment', async () => {
+    const harness = await RouterTestingHarness.create(`${detailUrl}/index.html?ref=resume#leadership-detail`);
+    expect(TestBed.inject(Router).url).toBe(`${detailUrl}/?ref=resume#leadership-detail`);
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe(competition.title);
+  });
+
   it('returns to the Leadership summary and opens the detail link', async () => {
     const harness = await RouterTestingHarness.create(detailUrl);
     const router = TestBed.inject(Router);

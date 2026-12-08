@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { inject, Injectable, InjectionToken, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 export interface AppConfig {
@@ -255,8 +256,12 @@ const defaultConfig: AppConfig = {
   ],
 };
 
+export const PRERENDER_CONFIG = new InjectionToken<Partial<AppConfig>>('PRERENDER_CONFIG');
+
 @Injectable({ providedIn: 'root' })
 export class ConfigService {
+  private readonly document = inject(DOCUMENT);
+  private readonly prerenderConfig = inject(PRERENDER_CONFIG, { optional: true });
   // Keep config in a signal so consumers can react if you ever reload it
   private readonly _config = signal<AppConfig>(defaultConfig);
 
@@ -271,9 +276,8 @@ export class ConfigService {
   }
 
   async load(): Promise<void> {
-    const url = new URL('config.json', document.baseURI).href;
     try {
-      const data = (await this.http.get<Partial<AppConfig>>(url, { headers: { 'Cache-Control': 'no-store' } }).toPromise()) ?? {};
+      const data = this.prerenderConfig ?? (await this.loadRuntimeConfig()) ?? {};
       const legacyHighlights = [
         ...((data.featuredWorkItems as FeaturedWorkItem[] | undefined) ?? defaultConfig.featuredWorkItems).map((item) => ({
           title: item.title,
@@ -311,5 +315,10 @@ export class ConfigService {
         console.error('Error loading runtime config:', err);
       }
     }
+  }
+
+  private loadRuntimeConfig() {
+    const url = new URL('config.json', this.document.baseURI).href;
+    return this.http.get<Partial<AppConfig>>(url, { headers: { 'Cache-Control': 'no-store' } }).toPromise();
   }
 }
